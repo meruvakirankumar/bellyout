@@ -5,7 +5,6 @@ import '../models/models.dart';
 
 class WorkoutProvider extends ChangeNotifier {
   static const _progressKey = 'belly_burn_progress';
-  static const _settingsKey = 'belly_burn_settings';
 
   ProgressData _progress = ProgressData();
   ProgressData get progress => _progress;

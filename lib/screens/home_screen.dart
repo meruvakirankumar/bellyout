@@ -1,8 +1,6 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../data/exercise_data.dart';
-import '../models/models.dart';
 import '../providers/workout_provider.dart';
 import '../theme.dart';
 import 'workout_player_screen.dart';
