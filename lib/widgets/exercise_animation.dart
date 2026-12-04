@@ -168,7 +168,7 @@ class _DetailedExercisePainter extends CustomPainter {
     ) {
       final dx = b.dx - a.dx;
       final dy = b.dy - a.dy;
-      final len = math.hypot(dx, dy);
+      final len = math.sqrt(dx * dx + dy * dy);
       if (len < 0.001) return;
       final nx = -dy / len;
       final ny = dx / len;
