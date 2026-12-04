@@ -32,14 +32,6 @@ ThemeData buildAppTheme() {
       bodyColor: AppColors.text,
       displayColor: AppColors.text,
     ),
-    cardTheme: CardThemeData(
-      color: AppColors.card,
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
-      ),
-    ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: const Color(0xF20E0E16),
       indicatorColor: AppColors.accent.withValues(alpha: 0.18),

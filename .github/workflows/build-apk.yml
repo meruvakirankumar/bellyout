@@ -25,11 +25,14 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Generate missing Android wrapper & launcher assets
-        run: flutter create . --platforms=android
+      - name: Generate Android project files
+        run: flutter create . --platforms=android --project-name belly_burn_app
 
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze
 
       - name: Build Release APK
         run: flutter build apk --release
