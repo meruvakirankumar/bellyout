@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/exercise_data.dart';
 import '../models/models.dart';
 import '../theme.dart';
+import '../widgets/exercise_animation.dart';
 
 class ExercisesScreen extends StatefulWidget {
   const ExercisesScreen({super.key});
@@ -44,9 +45,9 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
               ),
               const SizedBox(height: 18),
               Center(
-                child: Text(ex.emoji, style: const TextStyle(fontSize: 56)),
+                child: ExerciseAnimationWidget(exerciseId: ex.id, size: 160),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 14),
               Center(
                 child: Text(
                   ex.name,
@@ -206,7 +207,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                 crossAxisCount: 2,
                 mainAxisSpacing: 10,
                 crossAxisSpacing: 10,
-                childAspectRatio: 1.15,
+                childAspectRatio: 1.05,
               ),
               itemCount: filtered.length,
               itemBuilder: (context, index) {
@@ -215,7 +216,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                   onTap: () => _showDetail(context, ex),
                   borderRadius: BorderRadius.circular(16),
                   child: Ink(
-                    padding: const EdgeInsets.all(14),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: AppColors.card,
                       borderRadius: BorderRadius.circular(16),
@@ -226,8 +227,12 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(ex.emoji, style: const TextStyle(fontSize: 36)),
-                        const SizedBox(height: 10),
+                        ExerciseAnimationWidget(
+                          exerciseId: ex.id,
+                          size: 68,
+                          showBorder: false,
+                        ),
+                        const SizedBox(height: 8),
                         Text(
                           ex.name,
                           textAlign: TextAlign.center,

@@ -7,6 +7,7 @@ import '../data/exercise_data.dart';
 import '../models/models.dart';
 import '../providers/workout_provider.dart';
 import '../theme.dart';
+import '../widgets/exercise_animation.dart';
 
 enum _PlayerPhase { ready, exercise, rest, complete }
 
@@ -269,9 +270,9 @@ class _WorkoutPlayerScreenState extends State<WorkoutPlayerScreen> {
             color: AppColors.textSecondary,
           ),
         ),
-        const SizedBox(height: 24),
-        Text(ex.emoji, style: const TextStyle(fontSize: 56)),
-        const SizedBox(height: 8),
+        const SizedBox(height: 20),
+        ExerciseAnimationWidget(exerciseId: ex.id, size: 120),
+        const SizedBox(height: 12),
         Text(
           ex.name,
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
@@ -291,14 +292,14 @@ class _WorkoutPlayerScreenState extends State<WorkoutPlayerScreen> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(ex.emoji, style: const TextStyle(fontSize: 64)),
+        ExerciseAnimationWidget(exerciseId: ex.id, size: 132),
         const SizedBox(height: 12),
         Text(
           ex.name,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 4),
         Text(
           'TARGETS: ${ex.target.label.toUpperCase()}',
           style: const TextStyle(
@@ -308,15 +309,15 @@ class _WorkoutPlayerScreenState extends State<WorkoutPlayerScreen> {
             color: AppColors.accent,
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 18),
         _RingTimer(
           secondsLeft: _timeLeft,
           totalSeconds: _totalDuration,
-          size: 200,
-          fontSize: 56,
+          size: 165,
+          fontSize: 48,
           subtitle: 'SECONDS',
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 18),
         Text(
           ex.tip,
           textAlign: TextAlign.center,
